@@ -1,0 +1,106 @@
+# ============================================================
+#  CustomDaily - nagrody
+# ============================================================
+#
+# Każda nagroda to jedna linia:
+#   item:DIAMOND:1                  - przedmiot z Minecrafta i ilość
+#   customItem:MieczCzarodzieja:3   - przedmiot zapisany komendą /customdaily item save <id>
+#                                     (ilość można pominąć, wtedy gracz dostaje tyle, ile zapisano)
+#   money:1000                      - pieniądze, wymaga Vault i pluginu ekonomii
+#   command:eco give <player> 500   - komenda wykonywana z konsoli, <player> = nick gracza
+
+# Nagrody dzienne. Każdy punkt listy to jeden dzień, w tej kolejności.
+# "wyglad" (opcjonalnie) nadpisuje wygląd dnia z gui.yml, wystarczy podać zmieniane pola.
+dni:
+  - nagrody:
+      - "item:BREAD:16"
+      - "money:100"
+  - nagrody:
+      - "item:COOKED_BEEF:16"
+      - "money:150"
+  - nagrody:
+      - "item:IRON_INGOT:16"
+      - "money:200"
+  - nagrody:
+      - "item:GOLD_INGOT:16"
+      - "money:250"
+  - nagrody:
+      - "item:EXPERIENCE_BOTTLE:32"
+      - "money:300"
+  - nagrody:
+      - "item:DIAMOND:3"
+      - "money:400"
+  - nagrody:
+      - "item:DIAMOND:8"
+      - "item:GOLDEN_APPLE:4"
+      - "money:1000"
+    wyglad:
+      niedostepny:
+        material: ENDER_CHEST
+        nazwa: "&5Dzień <day> &8- wielka nagroda"
+      dostepny:
+        material: ENDER_CHEST
+        nazwa: "&d&lDzień <day> &5- wielka nagroda!"
+
+strike:
+  # false - bez serii: znika przycisk w menu i nie są dawane nagrody za serie
+  wlaczony: true
+  # Klucz to długość serii (ile dni z rzędu), przy której gracz dostaje nagrodę.
+  # Wygląd wpisu bierze się z gui.yml (menu-strike.wpis), tutaj możesz go nadpisać.
+  # "additional" - dodatkowe przedmioty w podglądzie, np. żeby pokazać nagrodę z komendy.
+  nagrody:
+    '3':
+      material: COAL
+      nazwa: "&7&lSeria 3 dni"
+      nagrody:
+        - "item:COOKED_BEEF:32"
+        - "money:300"
+    '5':
+      material: IRON_INGOT
+      nazwa: "&f&lSeria 5 dni"
+      nagrody:
+        - "item:IRON_BLOCK:4"
+        - "money:500"
+    '7':
+      material: GOLD_INGOT
+      nazwa: "&e&lSeria 7 dni"
+      nagrody:
+        - "item:GOLDEN_APPLE:4"
+        - "money:1000"
+    '10':
+      material: EMERALD
+      nazwa: "&a&lSeria 10 dni"
+      nagrody:
+        - "item:EMERALD:16"
+        - "money:1500"
+    '14':
+      material: DIAMOND
+      nazwa: "&b&lSeria 14 dni"
+      nagrody:
+        - "item:DIAMOND:16"
+        - "money:2500"
+    '21':
+      material: NETHERITE_SCRAP
+      nazwa: "&c&lSeria 21 dni"
+      nagrody:
+        - "item:NETHERITE_SCRAP:4"
+        - "money:5000"
+    '30':
+      material: NETHER_STAR
+      nazwa: "&d&lSeria 30 dni"
+      opis:
+        - "&7Nagrody:"
+        - "<rewards>"
+        - "&8 • &dOgłoszenie na cały serwer"
+        - ""
+        - "&e» Kliknij, aby zobaczyć podgląd"
+      nagrody:
+        - "item:NETHERITE_INGOT:1"
+        - "money:10000"
+        - "command:say <player> utrzymał serię 30 dni!"
+      additional:
+        - material: BELL
+          ilosc: 1
+          nazwa: "&dOgłoszenie na cały serwer"
+          opis:
+            - "&7Cały serwer zobaczy twoją serię."

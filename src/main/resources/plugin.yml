@@ -1,0 +1,15 @@
+name: CustomDaily
+version: '1.0'
+main: me.lemurxd.customdaily.CustomDaily
+api-version: '26.3'
+softdepend: [Vault, PlaceholderAPI]
+commands:
+  customdaily:
+    description: Kalendarz codziennych nagród
+    aliases: [kalendarz, nagrody, daily]
+permissions:
+  customdaily.admin:
+    description: Komendy administracyjne CustomDaily
+    default: op
+libraries:
+  - org.xerial:sqlite-jdbc:3.46.1.3

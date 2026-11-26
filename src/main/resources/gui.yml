@@ -1,0 +1,196 @@
+# ============================================================
+#  CustomDaily - wygląd menu
+# ============================================================
+#
+# Kolory: kody & albo § (np. &a, &l) oraz tagi MiniMessage (np. <gradient:gold:yellow>tekst</gradient>, <#ff8800>).
+#
+# Znaki specjalne działają wszędzie, także w tytułach: ★ ❤ ✔ » ą ę itd.
+# Znaki z paczki zasobów (np. własne tło menu) wpisz jako "" - tylko w podwójnym cudzysłowie "...".
+# Własną czcionkę włączysz tagiem <font:twoj_serwer:nazwa>...</font>.
+#
+# Zmienne w tytułach, nazwach, opisach i ilości:
+#   <player>     - nick gracza
+#   <strike>     - seria gracza (ile dni z rzędu odebrał nagrodę)
+#   <day>        - dzień nagrody do odebrania (w przedmiotach dni: numer tego dnia)
+#   <lastreward> - data ostatniego odbioru
+#   <required>   - długość serii potrzebna do nagrody (menu serii i podgląd)
+#   <rewards>    - lista nagród, wpisz ją w osobnej linii opisu
+#
+# Przedmiot w menu:
+#   material   - przedmiot z Minecrafta, PHEAD = głowa gracza
+#   ilosc      - liczba albo zmienna, np. "<day>"
+#   nazwa      - nazwa przedmiotu
+#   opis       - linie opisu
+#   swiecenie  - true = przedmiot świeci bez widocznego zaklęcia
+#   wiersz     - wiersz menu, 1 = górny
+#   slot       - miejsce w wierszu, od 0 (lewo) do 8 (prawo)
+#   dzwiek     - dźwięk po kliknięciu (przy dniach: dźwięk stanu, "dostepny" gra przy udanym odbiorze)
+#
+# Dźwięk ("dzwiek" przedmiotu albo "dzwiek-otwarcia" menu):
+#   nazwa      - dźwięk z Minecrafta (np. ui.button.click) albo z paczki zasobów (np. twoj_serwer:klik),
+#                lista: https://minecraft.wiki/w/Sounds.json, pusta nazwa "" = cisza
+#   glosnosc   - 1.0 = normalnie
+#   ton        - od 0.5 (nisko) do 2.0 (wysoko)
+# Dźwięk otwarcia gra przy wejściu do menu, nie przy zmianie strony.
+#
+# Nagrody wypełniają po kolei wolne sloty. Gdy się nie mieszczą, pojawia się przycisk następnej strony.
+# Przyciski stron zajmują swój slot tylko wtedy, gdy są potrzebne. Jeśli nie ma poprzedniej
+# albo następnej strony, w ich miejscu pojawia się nagroda (o ile to miejsce nie jest obramowaniem).
+
+menu-glowne:
+  tytul: "&8Codzienne nagrody"
+  rzedy: 3
+  dzwiek-otwarcia: {nazwa: block.chest.open, glosnosc: 0.5, ton: 1.2}
+  # true - nagrody tylko w środku menu, brzegi zajmuje wypełnienie (działa od 3 rzędów)
+  obramowanie: true
+  # Puste sloty. material: AIR - zostają puste.
+  wypelnienie:
+    material: BLACK_STAINED_GLASS_PANE
+    nazwa: " "
+  poprzednia-strona:
+    wiersz: 3
+    slot: 0
+    material: ARROW
+    nazwa: "&e« Poprzednia strona"
+    dzwiek: {nazwa: ui.button.click, glosnosc: 0.5, ton: 1.0}
+  nastepna-strona:
+    wiersz: 3
+    slot: 8
+    material: ARROW
+    nazwa: "&eNastępna strona »"
+    dzwiek: {nazwa: ui.button.click, glosnosc: 0.5, ton: 1.0}
+  ikona-gracza:
+    wlaczona: true
+    wiersz: 1
+    slot: 4
+    material: PHEAD
+    nazwa: "&e&l<player>"
+    dzwiek: {nazwa: entity.experience_orb.pickup, glosnosc: 0.5, ton: 1.5}
+    opis:
+      - "&7Seria: &6<strike>"
+      - "&7Dzień: &f<day>"
+      - "&7Ostatni odbiór: &f<lastreward>"
+  # Widoczny tylko, gdy seria jest włączona w nagrody.yml
+  przycisk-strike:
+    wiersz: 3
+    slot: 4
+    material: BLAZE_POWDER
+    nazwa: "&6&lNagrody za serie"
+    swiecenie: true
+    opis:
+      - "&7Twoja seria: &6<strike>"
+      - ""
+      - "&7Odbieraj nagrody dzień po dniu,"
+      - "&7a za długą serię dostaniesz więcej."
+      - ""
+      - "&e» Kliknij, aby zobaczyć"
+  # Wygląd dni w trzech stanach. Każdy dzień w nagrody.yml może go nadpisać.
+  dni:
+    niedostepny:
+      material: GRAY_DYE
+      ilosc: "<day>"
+      nazwa: "&7Dzień <day>"
+      dzwiek: {nazwa: block.note_block.bass, glosnosc: 1.0, ton: 0.5}
+      opis:
+        - "&7Nagrody:"
+        - "<rewards>"
+        - ""
+        - "&cJeszcze niedostępna"
+    dostepny:
+      material: CHEST
+      ilosc: "<day>"
+      nazwa: "&a&lDzień <day>"
+      swiecenie: true
+      dzwiek: {nazwa: entity.player.levelup, glosnosc: 0.7, ton: 1.2}
+      opis:
+        - "&7Nagrody:"
+        - "<rewards>"
+        - ""
+        - "&a» Kliknij, aby odebrać!"
+    odebrany:
+      material: LIME_DYE
+      ilosc: "<day>"
+      nazwa: "&2Dzień <day>"
+      dzwiek: {nazwa: entity.villager.no, glosnosc: 0.6, ton: 1.0}
+      opis:
+        - "&7Nagrody:"
+        - "<rewards>"
+        - ""
+        - "&2✔ Odebrano"
+
+menu-strike:
+  tytul: "&8Nagrody za serie"
+  rzedy: 3
+  dzwiek-otwarcia: {nazwa: item.book.page_turn, glosnosc: 1.0, ton: 1.0}
+  obramowanie: true
+  wypelnienie:
+    material: BLACK_STAINED_GLASS_PANE
+    nazwa: " "
+  poprzednia-strona:
+    wiersz: 3
+    slot: 0
+    material: ARROW
+    nazwa: "&e« Poprzednia strona"
+    dzwiek: {nazwa: ui.button.click, glosnosc: 0.5, ton: 1.0}
+  nastepna-strona:
+    wiersz: 3
+    slot: 8
+    material: ARROW
+    nazwa: "&eNastępna strona »"
+    dzwiek: {nazwa: ui.button.click, glosnosc: 0.5, ton: 1.0}
+  powrot:
+    wiersz: 3
+    slot: 4
+    material: DARK_OAK_DOOR
+    nazwa: "&cPowrót"
+  # Wspólny wygląd serii z nagrody.yml. Każda seria może go nadpisać.
+  wpis:
+    material: PAPER
+    nazwa: "&6Seria <required> dni"
+    opis:
+      - "&7Nagrody:"
+      - "<rewards>"
+      - ""
+      - "&e» Kliknij, aby zobaczyć podgląd"
+
+menu-podglad:
+  tytul: "&8Seria <required> dni - podgląd"
+  rzedy: 3
+  dzwiek-otwarcia: {nazwa: item.book.page_turn, glosnosc: 1.0, ton: 1.3}
+  obramowanie: true
+  wypelnienie:
+    material: BLACK_STAINED_GLASS_PANE
+    nazwa: " "
+  poprzednia-strona:
+    wiersz: 3
+    slot: 0
+    material: ARROW
+    nazwa: "&e« Poprzednia strona"
+    dzwiek: {nazwa: ui.button.click, glosnosc: 0.5, ton: 1.0}
+  nastepna-strona:
+    wiersz: 3
+    slot: 8
+    material: ARROW
+    nazwa: "&eNastępna strona »"
+    dzwiek: {nazwa: ui.button.click, glosnosc: 0.5, ton: 1.0}
+  powrot:
+    wiersz: 3
+    slot: 4
+    material: DARK_OAK_DOOR
+    nazwa: "&cPowrót"
+
+# Jak nagrody wyglądają w zmiennej <rewards>.
+#   <amount> - ilość albo kwota, <name> - nazwa przedmiotu, <command> - komenda
+#   Pusty tekst "" - ten typ nagrody nie jest wypisywany.
+wyswietlanie-nagrod:
+  item: "&8 • &f<amount>x &7<name>"
+  customItem: "&8 • &f<amount>x <name>"
+  money: "&8 • &6<amount> $"
+  command: ""
+
+# Jak pieniądze wyglądają w podglądzie serii. <amount> - kwota.
+podglad-pieniedzy:
+  material: GOLD_INGOT
+  nazwa: "&6&l<amount> $"
+  opis:
+    - "&7Pieniądze prosto na konto"
