@@ -14,7 +14,6 @@
 * **PlaceholderAPI Integration:** Built-in expansion exposing player stats (current streak, claimed days, last claim date, and reward availability) for scoreboards, tablists, and chat.
 * **Modern Text Formatting:** Centralized text parser supporting both legacy color codes (`&`/`§`) and Adventure MiniMessage tags (gradients, hex colors, custom resource pack fonts) across chat messages, GUI titles, item names, and lore.
 * **Player & Admin Commands:** Easy menu access for players plus administrative subcommands for reloading configuration, managing custom items, and modifying player progress.
-* **Unit-Tested Core:** Unit tests covering day/streak progression, GUI layouts, sounds, text formatting, commands, and database operations.
 
 ## Commands
 
