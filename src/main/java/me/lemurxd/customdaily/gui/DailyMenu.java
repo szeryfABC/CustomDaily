@@ -1,6 +1,7 @@
 package me.lemurxd.customdaily.gui;
 
 import me.lemurxd.customdaily.Config;
+import me.lemurxd.customdaily.Permissions;
 import me.lemurxd.customdaily.Text;
 import me.lemurxd.customdaily.reward.Day;
 import me.lemurxd.customdaily.reward.DayState;
@@ -28,11 +29,13 @@ public final class DailyMenu {
         LocalDate today = gui.rewards().today();
         gui.rewards().refresh(user, today);
         TagResolver placeholders = Text.placeholders(player, user);
+        boolean canClaim = player.hasPermission(Permissions.CLAIM);
 
         List<Button> content = new ArrayList<>();
         for (Day day : config.days()) {
             TagResolver dayPlaceholders = TagResolver.resolver(Placeholder.unparsed("day", String.valueOf(day.number())), placeholders);
-            ItemConfig look = day.looks().get(gui.rewards().state(user, day.number(), today));
+            DayState state = gui.rewards().state(user, day.number(), today);
+            ItemConfig look = day.looks().get(state == DayState.AVAILABLE && !canClaim ? DayState.LOCKED : state);
             content.add(new Button(-1, look.build(player, dayPlaceholders, config.display().describe(day.rewards())),
                     () -> claim(gui, player, user, day, page), null));
         }
@@ -41,7 +44,7 @@ public final class DailyMenu {
         if (config.head() != null) {
             fixed.add(new Button(config.head().slot(), config.head().build(player, placeholders, List.of()), null, config.head().sound()));
         }
-        if (config.strikeEnabled()) {
+        if (config.strikeEnabled() && player.hasPermission(Permissions.STRIKE)) {
             fixed.add(new Button(config.strikeButton().slot(), config.strikeButton().build(player, placeholders, List.of()),
                     () -> StrikeMenu.open(gui, player, 0), config.strikeButton().sound()));
         }
@@ -49,17 +52,25 @@ public final class DailyMenu {
     }
 
     private static void claim(Gui gui, Player player, User user, Day day, int page) {
+        if (!player.hasPermission(Permissions.CLAIM)) {
+            play(player, day.looks().get(DayState.LOCKED).sound());
+            player.sendMessage(Config.MSG_NO_PERMISSION.getComponent());
+            return;
+        }
         boolean claimed = gui.rewards().claim(player, user, day.number());
         DayState state = claimed ? DayState.AVAILABLE : gui.rewards().state(user, day.number(), gui.rewards().today());
-        Sound sound = day.looks().get(state).sound();
-        if (sound != null) {
-            player.playSound(sound);
-        }
+        play(player, day.looks().get(state).sound());
         if (claimed) {
             gui.save(player, user);
             open(gui, player, page);
         } else {
             player.sendMessage(Config.MSG_NOT_AVAILABLE.getComponent());
+        }
+    }
+
+    private static void play(Player player, Sound sound) {
+        if (sound != null) {
+            player.playSound(sound);
         }
     }
 }

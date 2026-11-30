@@ -11,7 +11,7 @@ public record Reward(Type type, String value, int amount) {
     public static Reward parse(String line) {
         String[] parts = line.split(":", 2);
         if (parts.length < 2 || parts[1].isBlank()) {
-            throw new IllegalArgumentException("brak wartości po dwukropku");
+            throw new IllegalArgumentException("missing value after the colon");
         }
         String value = parts[1].trim();
         return switch (parts[0].trim().toLowerCase()) {
@@ -19,7 +19,7 @@ public record Reward(Type type, String value, int amount) {
             case "customitem" -> new Reward(Type.CUSTOM_ITEM, value.split(":")[0], amount(value, 0));
             case "money" -> money(value);
             case "command" -> new Reward(Type.COMMAND, value, 0);
-            default -> throw new IllegalArgumentException("nieznany typ nagrody " + parts[0]);
+            default -> throw new IllegalArgumentException("unknown reward type " + parts[0]);
         };
     }
 
@@ -31,7 +31,7 @@ public record Reward(Type type, String value, int amount) {
         String name = value.split(":")[0];
         Material material = Material.matchMaterial(name);
         if (material == null || !material.isItem()) {
-            throw new IllegalArgumentException("nieznany przedmiot " + name);
+            throw new IllegalArgumentException("unknown item " + name);
         }
         return new Reward(Type.ITEM, material.name(), amount(value, 1));
     }
@@ -44,7 +44,7 @@ public record Reward(Type type, String value, int amount) {
             }
         } catch (NumberFormatException ignored) {
         }
-        throw new IllegalArgumentException("zła kwota " + value);
+        throw new IllegalArgumentException("invalid money amount " + value);
     }
 
     private static int amount(String value, int fallback) {
@@ -59,6 +59,6 @@ public record Reward(Type type, String value, int amount) {
             }
         } catch (NumberFormatException ignored) {
         }
-        throw new IllegalArgumentException("zła ilość " + parts[1]);
+        throw new IllegalArgumentException("invalid amount " + parts[1]);
     }
 }

@@ -27,7 +27,7 @@ public class CustomItems {
             try {
                 items.put(id, ItemStack.deserializeBytes(Base64.getDecoder().decode(yml.getString(id, ""))));
             } catch (RuntimeException e) {
-                logger.warning("Nie udało się wczytać przedmiotu '" + id + "' z items.yml: " + e.getMessage());
+                logger.warning("Failed to load item '" + id + "' from items.yml: " + e.getMessage());
             }
         }
     }

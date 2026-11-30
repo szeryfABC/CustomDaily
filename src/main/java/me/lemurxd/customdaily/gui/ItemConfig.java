@@ -37,21 +37,21 @@ public class ItemConfig {
         playerHead = type.equalsIgnoreCase(PLAYER_HEAD);
         Material parsed = playerHead ? Material.PLAYER_HEAD : Material.matchMaterial(type);
         if (parsed == null || !parsed.isItem()) {
-            logger.warning("Nieznany przedmiot '" + type + "' w " + section.getCurrentPath() + ", używam BARRIER");
+            logger.warning("Unknown item '" + type + "' in " + section.getCurrentPath() + ", using BARRIER");
             parsed = Material.BARRIER;
         }
         material = parsed;
-        amount = section.getString("ilosc", "1");
-        name = section.getString("nazwa");
-        lore = section.getStringList("opis");
-        glowing = section.getBoolean("swiecenie");
-        int row = section.getInt("wiersz");
+        amount = section.getString("amount", "1");
+        name = section.getString("name");
+        lore = section.getStringList("lore");
+        glowing = section.getBoolean("glow");
+        int row = section.getInt("row");
         int column = section.getInt("slot");
-        if (section.contains("wiersz") && (row < 1 || column < 0 || column > 8)) {
-            logger.warning("Zła pozycja w " + path + " (wiersz " + row + ", slot " + column + "): wiersz od 1, slot od 0 do 8");
+        if (section.contains("row") && (row < 1 || column < 0 || column > 8)) {
+            logger.warning("Invalid position in " + path + " (row " + row + ", slot " + column + "): row starts at 1, slot is 0 to 8");
         }
-        slot = section.contains("wiersz") && row >= 1 && column >= 0 && column <= 8 ? (row - 1) * 9 + column : -1;
-        sound = Sounds.parse(section, "dzwiek", logger);
+        slot = section.contains("row") && row >= 1 && column >= 0 && column <= 8 ? (row - 1) * 9 + column : -1;
+        sound = Sounds.parse(section, "sound", logger);
     }
 
     public static ItemConfig merged(ConfigurationSection base, ConfigurationSection override, String path, Logger logger) {

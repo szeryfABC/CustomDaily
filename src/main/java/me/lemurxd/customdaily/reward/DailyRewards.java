@@ -1,6 +1,7 @@
 package me.lemurxd.customdaily.reward;
 
 import me.lemurxd.customdaily.Config;
+import me.lemurxd.customdaily.Permissions;
 import me.lemurxd.customdaily.user.User;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import org.bukkit.entity.Player;
@@ -45,13 +46,17 @@ public class DailyRewards {
             return DayState.CLAIMED;
         }
         boolean claimedToday = user.getLastReward() != null && !user.getLastReward().isBefore(today);
-        return day == user.getDays() && !claimedToday ? DayState.AVAILABLE : DayState.LOCKED;
+        return day == user.getDays() && day <= days.size() && !claimedToday ? DayState.AVAILABLE : DayState.LOCKED;
+    }
+
+    public boolean available(User user, LocalDate today) {
+        return state(user, user.getDays(), today) == DayState.AVAILABLE;
     }
 
     public boolean claim(Player player, User user, int day) {
         LocalDate today = today();
         refresh(user, today);
-        if (day > days.size() || state(user, day, today) != DayState.AVAILABLE) {
+        if (state(user, day, today) != DayState.AVAILABLE) {
             return false;
         }
         user.setDays(day + 1);
@@ -60,7 +65,7 @@ public class DailyRewards {
 
         giver.give(player, days.get(day - 1).rewards());
         player.sendMessage(Config.MSG_CLAIMED.getComponent(Placeholder.unparsed("day", String.valueOf(day))));
-        if (!strikeEnabled) {
+        if (!strikeEnabled || !player.hasPermission(Permissions.STRIKE)) {
             return true;
         }
         for (StrikeReward strike : strikes) {

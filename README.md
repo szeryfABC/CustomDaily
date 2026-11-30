@@ -16,6 +16,41 @@
 * **Player & Admin Commands:** Easy menu access for players plus administrative subcommands for reloading configuration, managing custom items, and modifying player progress.
 * **Unit-Tested Core:** Unit tests covering day/streak progression, GUI layouts, sounds, text formatting, commands, and database operations.
 
+## Commands
+
+Aliases: `/kalendarz`, `/nagrody`, `/daily`.
+
+| Command | Description | Permission |
+|---|---|---|
+| `/customdaily` | Opens the daily rewards menu | `customdaily.use` |
+| `/customdaily reload` | Reloads all config files and closes open menus | `customdaily.admin` |
+| `/customdaily reset <player>` | Resets a player's day, strike and last claim | `customdaily.admin` |
+| `/customdaily setday\|addday\|removeday <player> <amount>` | Changes a player's current day | `customdaily.admin` |
+| `/customdaily setstrike\|addstrike\|removestrike <player> <amount>` | Changes a player's strike | `customdaily.admin` |
+| `/customdaily item save <id>` | Saves the item in your hand to `items.yml` | `customdaily.admin` |
+| `/customdaily item get <id>` | Gives you a saved item | `customdaily.admin` |
+
+## Permissions
+
+| Permission | Default | Grants |
+|---|---|---|
+| `customdaily.use` | everyone | Opening the menu with `/customdaily` |
+| `customdaily.claim` | everyone | Claiming daily rewards (without it, days are shown as locked) |
+| `customdaily.strike` | everyone | The strike button, strike menu and strike bonus rewards |
+| `customdaily.admin` | op | All admin subcommands; includes the three permissions above |
+
+## Placeholders
+
+Requires PlaceholderAPI.
+
+| Placeholder | Value |
+|---|---|
+| `%customdaily_player%` | Player name |
+| `%customdaily_strike%` | Current strike |
+| `%customdaily_day%` | Next day to claim |
+| `%customdaily_lastreward%` | Date of the last claim (`date-format` from `config.yml`) |
+| `%customdaily_available%` | Whether a reward can be claimed today (PlaceholderAPI's true/false text) |
+
 ## Configuration
 
 Settings are split across dedicated files so you can customize the interface layout independently from reward pools and general plugin options:

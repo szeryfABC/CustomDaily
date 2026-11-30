@@ -25,7 +25,7 @@ public class RewardGiver {
             try {
                 give(player, reward);
             } catch (RuntimeException e) {
-                logger.log(Level.SEVERE, "Nie udało się dać nagrody " + reward + " graczowi " + player.getName(), e);
+                logger.log(Level.SEVERE, "Failed to give reward " + reward + " to " + player.getName(), e);
             }
         }
     }
@@ -44,7 +44,7 @@ public class RewardGiver {
             case CUSTOM_ITEM -> {
                 ItemStack item = customItems.get(reward.value());
                 if (item == null) {
-                    logger.warning("Brak przedmiotu '" + reward.value() + "' w items.yml, " + player.getName() + " go nie dostał");
+                    logger.warning("Item '" + reward.value() + "' is missing from items.yml, " + player.getName() + " did not receive it");
                     return;
                 }
                 giveItem(player, item, reward.amountOr(item.getAmount()));
@@ -57,11 +57,11 @@ public class RewardGiver {
     private void giveMoney(Player player, double amount) {
         Economy economy = Bukkit.getPluginManager().isPluginEnabled("Vault") ? Bukkit.getServicesManager().load(Economy.class) : null;
         if (economy == null) {
-            logger.warning("Brak Vault albo pluginu ekonomii, " + player.getName() + " nie dostał " + amount + " pieniędzy");
+            logger.warning("Vault or an economy plugin is missing, " + player.getName() + " did not receive " + amount + " money");
             return;
         }
         if (!economy.depositPlayer(player, amount).transactionSuccess()) {
-            logger.warning("Ekonomia odrzuciła wypłatę " + amount + " dla " + player.getName());
+            logger.warning("The economy plugin rejected a deposit of " + amount + " for " + player.getName());
         }
     }
 }

@@ -28,25 +28,25 @@ public record GuiConfig(MenuLayout main, MenuLayout strikeList, MenuLayout previ
             gui.setDefaults(YamlConfiguration.loadConfiguration(defaults));
         }
         gui.options().copyDefaults(true);
-        YamlConfiguration rewards = read(plugin, "nagrody.yml");
+        YamlConfiguration rewards = read(plugin, "rewards.yml");
 
-        MenuLayout main = new MenuLayout(gui.getConfigurationSection("menu-glowne"), logger);
-        ItemConfig head = gui.getBoolean("menu-glowne.ikona-gracza.wlaczona")
-                ? new ItemConfig(gui.getConfigurationSection("menu-glowne.ikona-gracza"), logger) : null;
-        ItemConfig strikeButton = new ItemConfig(gui.getConfigurationSection("menu-glowne.przycisk-strike"), logger);
+        MenuLayout main = new MenuLayout(gui.getConfigurationSection("main-menu"), logger);
+        ItemConfig head = gui.getBoolean("main-menu.player-icon.enabled")
+                ? new ItemConfig(gui.getConfigurationSection("main-menu.player-icon"), logger) : null;
+        ItemConfig strikeButton = new ItemConfig(gui.getConfigurationSection("main-menu.strike-button"), logger);
         main.checkFits(head, logger);
         main.checkFits(strikeButton, logger);
         return new GuiConfig(
                 main,
-                new MenuLayout(gui.getConfigurationSection("menu-strike"), logger),
-                new MenuLayout(gui.getConfigurationSection("menu-podglad"), logger),
+                new MenuLayout(gui.getConfigurationSection("strike-menu"), logger),
+                new MenuLayout(gui.getConfigurationSection("preview-menu"), logger),
                 head,
                 strikeButton,
-                new RewardDisplay(gui.getConfigurationSection("wyswietlanie-nagrod"),
-                        new ItemConfig(gui.getConfigurationSection("podglad-pieniedzy"), logger), customItems),
-                RewardConfig.days(rewards, gui.getConfigurationSection("menu-glowne.dni"), customItems, logger),
-                RewardConfig.strikes(rewards, gui.getConfigurationSection("menu-strike.wpis"), customItems, logger),
-                rewards.getBoolean("strike.wlaczony", true));
+                new RewardDisplay(gui.getConfigurationSection("reward-display"),
+                        new ItemConfig(gui.getConfigurationSection("money-preview"), logger), customItems),
+                RewardConfig.days(rewards, gui.getConfigurationSection("main-menu.days"), customItems, logger),
+                RewardConfig.strikes(rewards, gui.getConfigurationSection("strike-menu.entry"), customItems, logger),
+                rewards.getBoolean("strike.enabled", true));
     }
 
     private static YamlConfiguration read(JavaPlugin plugin, String name) throws IOException, InvalidConfigurationException {

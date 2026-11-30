@@ -2,6 +2,7 @@ package me.lemurxd.customdaily.command;
 
 import me.lemurxd.customdaily.Config;
 import me.lemurxd.customdaily.CustomDaily;
+import me.lemurxd.customdaily.Permissions;
 import me.lemurxd.customdaily.Text;
 import me.lemurxd.customdaily.gui.DailyMenu;
 import me.lemurxd.customdaily.reward.CustomItems;
@@ -25,7 +26,6 @@ import java.util.stream.Stream;
 
 public class CustomDailyCommand implements TabExecutor {
 
-    private static final String ADMIN = "customdaily.admin";
     private static final Pattern ID = Pattern.compile("[\\p{L}0-9_-]+");
     private static final List<String> STATS = List.of("setday", "addday", "removeday", "setstrike", "addstrike", "removestrike");
     private static final List<String> SUBCOMMANDS = Stream.concat(Stream.of("reload", "reset", "item"), STATS.stream()).toList();
@@ -39,14 +39,16 @@ public class CustomDailyCommand implements TabExecutor {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            if (sender instanceof Player player) {
-                DailyMenu.open(plugin.gui(), player, 0);
-            } else {
+            if (!(sender instanceof Player player)) {
                 sender.sendMessage(Config.MSG_ONLY_PLAYER.getComponent());
+            } else if (!player.hasPermission(Permissions.USE)) {
+                player.sendMessage(Config.MSG_NO_PERMISSION.getComponent());
+            } else {
+                DailyMenu.open(plugin.gui(), player, 0);
             }
             return true;
         }
-        if (!sender.hasPermission(ADMIN)) {
+        if (!sender.hasPermission(Permissions.ADMIN)) {
             sender.sendMessage(Config.MSG_NO_PERMISSION.getComponent());
             return true;
         }
@@ -67,7 +69,7 @@ public class CustomDailyCommand implements TabExecutor {
 
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
-        if (!sender.hasPermission(ADMIN)) {
+        if (!sender.hasPermission(Permissions.ADMIN)) {
             return List.of();
         }
         String sub = args[0].toLowerCase();
@@ -93,7 +95,7 @@ public class CustomDailyCommand implements TabExecutor {
             plugin.reload();
             sender.sendMessage(Config.MSG_RELOADED.getComponent());
         } catch (Exception e) {
-            plugin.getLogger().log(Level.SEVERE, "Nie udało się przeładować konfiguracji", e);
+            plugin.getLogger().log(Level.SEVERE, "Failed to reload the configuration", e);
             sender.sendMessage(Config.MSG_RELOAD_FAILED.getComponent());
         }
     }
@@ -172,7 +174,7 @@ public class CustomDailyCommand implements TabExecutor {
                 customItems.save(id, item);
                 player.sendMessage(Config.MSG_ITEM_SAVED.getComponent(placeholder));
             } catch (IOException e) {
-                plugin.getLogger().log(Level.SEVERE, "Nie udało się zapisać items.yml", e);
+                plugin.getLogger().log(Level.SEVERE, "Failed to save items.yml", e);
                 player.sendMessage(Config.MSG_ITEM_SAVE_FAILED.getComponent());
             }
         }

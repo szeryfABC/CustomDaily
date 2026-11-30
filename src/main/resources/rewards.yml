@@ -1,0 +1,106 @@
+# ============================================================
+#  CustomDaily - rewards
+# ============================================================
+#
+# Each reward is written as a single line:
+#   item:DIAMOND:1                  - vanilla Minecraft item and amount
+#   customItem:WizardSword:3        - item saved via /customdaily item save <id>
+#                                     (amount can be omitted to give the originally saved stack size)
+#   money:1000                      - currency reward, requires Vault and an economy plugin
+#   command:eco give <player> 500   - console command, <player> = player's nickname
+
+# Daily rewards. Each list item represents one day, in sequential order.
+# "appearance" (optional) overrides the default day look from gui.yml; only modified fields are needed.
+days:
+  - rewards:
+      - "item:BREAD:16"
+      - "money:100"
+  - rewards:
+      - "item:COOKED_BEEF:16"
+      - "money:150"
+  - rewards:
+      - "item:IRON_INGOT:16"
+      - "money:200"
+  - rewards:
+      - "item:GOLD_INGOT:16"
+      - "money:250"
+  - rewards:
+      - "item:EXPERIENCE_BOTTLE:32"
+      - "money:300"
+  - rewards:
+      - "item:DIAMOND:3"
+      - "money:400"
+  - rewards:
+      - "item:DIAMOND:8"
+      - "item:GOLDEN_APPLE:4"
+      - "money:1000"
+    appearance:
+      unavailable:
+        material: ENDER_CHEST
+        name: "&5Day <day> &8- Grand Reward"
+      available:
+        material: ENDER_CHEST
+        name: "&d&lDay <day> &5- Grand Reward!"
+
+strike:
+  # false - disables streaks: hides the button in the menu and stops granting streak rewards
+  enabled: true
+  # Key is the required streak length (consecutive days) at which the player receives the bonus.
+  # Default entry appearance comes from gui.yml (strike-menu.entry) and can be overridden here.
+  # "additional" - extra display-only items shown in the preview menu (e.g. to represent a command reward).
+  rewards:
+    '3':
+      material: COAL
+      name: "&7&l3-Day Strike"
+      rewards:
+        - "item:COOKED_BEEF:32"
+        - "money:300"
+    '5':
+      material: IRON_INGOT
+      name: "&f&l5-Day Strike"
+      rewards:
+        - "item:IRON_BLOCK:4"
+        - "money:500"
+    '7':
+      material: GOLD_INGOT
+      name: "&e&l7-Day Strike"
+      rewards:
+        - "item:GOLDEN_APPLE:4"
+        - "money:1000"
+    '10':
+      material: EMERALD
+      name: "&a&l10-Day Strike"
+      rewards:
+        - "item:EMERALD:16"
+        - "money:1500"
+    '14':
+      material: DIAMOND
+      name: "&b&l14-Day Strike"
+      rewards:
+        - "item:DIAMOND:16"
+        - "money:2500"
+    '21':
+      material: NETHERITE_SCRAP
+      name: "&c&l21-Day Strike"
+      rewards:
+        - "item:NETHERITE_SCRAP:4"
+        - "money:5000"
+    '30':
+      material: NETHER_STAR
+      name: "&d&l30-Day Strike"
+      lore:
+        - "&7Rewards:"
+        - "<rewards>"
+        - "&8 • &dServer-wide announcement"
+        - ""
+        - "&e» Click to preview"
+      rewards:
+        - "item:NETHERITE_INGOT:1"
+        - "money:10000"
+        - "command:say <player> maintained a 30-day strike!"
+      additional:
+        - material: BELL
+          amount: 1
+          name: "&dServer-wide Announcement"
+          lore:
+            - "&7The entire server will see your streak."

@@ -25,14 +25,14 @@ public class MenuLayout {
     private final Sound openSound;
 
     public MenuLayout(ConfigurationSection section, Logger logger) {
-        openSound = Sounds.parse(section, "dzwiek-otwarcia", logger);
-        title = section.getString("tytul", "");
-        rows = Math.clamp(section.getInt("rzedy", 3), 1, 6);
-        border = section.getBoolean("obramowanie");
-        filler = item(section, "wypelnienie", logger);
-        previous = item(section, "poprzednia-strona", logger);
-        next = item(section, "nastepna-strona", logger);
-        back = item(section, "powrot", logger);
+        openSound = Sounds.parse(section, "open-sound", logger);
+        title = section.getString("title", "");
+        rows = Math.clamp(section.getInt("rows", 3), 1, 6);
+        border = section.getBoolean("border");
+        filler = item(section, "filler", logger);
+        previous = item(section, "previous-page", logger);
+        next = item(section, "next-page", logger);
+        back = item(section, "back", logger);
         checkFits(previous, logger);
         checkFits(next, logger);
         checkFits(back, logger);
@@ -40,7 +40,7 @@ public class MenuLayout {
 
     public void checkFits(ItemConfig button, Logger logger) {
         if (button != null && (button.slot() < 0 || button.slot() >= rows * 9)) {
-            logger.warning("Przycisk " + button.path() + " nie mieści się w menu (rzedy: " + rows + "), nie będzie widoczny");
+            logger.warning("Button " + button.path() + " does not fit in the menu (rows: " + rows + "), it will not be shown");
         }
     }
 

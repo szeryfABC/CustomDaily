@@ -18,12 +18,12 @@ public final class RewardConfig {
 
     public static List<Day> days(ConfigurationSection file, ConfigurationSection looks, CustomItems customItems, Logger logger) {
         List<Day> days = new ArrayList<>();
-        for (Map<?, ?> map : file.getMapList("dni")) {
+        for (Map<?, ?> map : file.getMapList("days")) {
             int number = days.size() + 1;
-            ConfigurationSection day = new MemoryConfiguration().createSection("dni." + number, map);
+            ConfigurationSection day = new MemoryConfiguration().createSection("days." + number, map);
             Map<DayState, ItemConfig> dayLooks = new EnumMap<>(DayState.class);
             for (DayState state : DayState.values()) {
-                String path = "wyglad." + state.key();
+                String path = "appearance." + state.key();
                 dayLooks.put(state, ItemConfig.merged(looks.getConfigurationSection(state.key()),
                         day.getConfigurationSection(path), day.getCurrentPath() + "." + path, logger));
             }
@@ -34,7 +34,7 @@ public final class RewardConfig {
 
     public static List<StrikeReward> strikes(ConfigurationSection file, ConfigurationSection look, CustomItems customItems, Logger logger) {
         List<StrikeReward> strikes = new ArrayList<>();
-        ConfigurationSection entries = file.getConfigurationSection("strike.nagrody");
+        ConfigurationSection entries = file.getConfigurationSection("strike.rewards");
         if (entries == null) {
             return strikes;
         }
@@ -42,7 +42,7 @@ public final class RewardConfig {
             ConfigurationSection entry = entries.getConfigurationSection(key);
             int required = required(key);
             if (entry == null || required < 1) {
-                logger.warning("Pomijam strike.nagrody." + key + ": klucz musi być długością serii większą od 0");
+                logger.warning("Skipping strike.rewards." + key + ": the key must be a strike length greater than 0");
                 continue;
             }
             List<ItemConfig> additional = new ArrayList<>();
@@ -66,15 +66,15 @@ public final class RewardConfig {
 
     private static List<Reward> rewards(ConfigurationSection section, CustomItems customItems, Logger logger) {
         List<Reward> rewards = new ArrayList<>();
-        for (String line : section.getStringList("nagrody")) {
+        for (String line : section.getStringList("rewards")) {
             try {
                 Reward reward = Reward.parse(line);
                 if (reward.type() == Reward.Type.CUSTOM_ITEM && customItems.get(reward.value()) == null) {
-                    logger.warning("Nagroda '" + line + "' w " + section.getCurrentPath() + " wskazuje przedmiot, którego nie ma w items.yml");
+                    logger.warning("Reward '" + line + "' in " + section.getCurrentPath() + " points to an item that is not in items.yml");
                 }
                 rewards.add(reward);
             } catch (IllegalArgumentException e) {
-                logger.warning("Pomijam nagrodę '" + line + "' w " + section.getCurrentPath() + ": " + e.getMessage());
+                logger.warning("Skipping reward '" + line + "' in " + section.getCurrentPath() + ": " + e.getMessage());
             }
         }
         return rewards;

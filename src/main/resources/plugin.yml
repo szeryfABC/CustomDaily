@@ -5,11 +5,24 @@ api-version: '26.3'
 softdepend: [Vault, PlaceholderAPI]
 commands:
   customdaily:
-    description: Kalendarz codziennych nagród
+    description: Daily rewards calendar
     aliases: [kalendarz, nagrody, daily]
 permissions:
+  customdaily.use:
+    description: Open the daily rewards menu with /customdaily
+    default: true
+  customdaily.claim:
+    description: Claim daily rewards
+    default: true
+  customdaily.strike:
+    description: Open the strike menu and receive strike bonuses
+    default: true
   customdaily.admin:
-    description: Komendy administracyjne CustomDaily
+    description: CustomDaily admin commands
     default: op
+    children:
+      customdaily.use: true
+      customdaily.claim: true
+      customdaily.strike: true
 libraries:
   - org.xerial:sqlite-jdbc:3.46.1.3

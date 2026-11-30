@@ -1,9 +1,9 @@
 package me.lemurxd.customdaily.reward;
 
 public enum DayState {
-    LOCKED("niedostepny"),
-    AVAILABLE("dostepny"),
-    CLAIMED("odebrany");
+    LOCKED("unavailable"),
+    AVAILABLE("available"),
+    CLAIMED("claimed");
 
     private final String key;
 

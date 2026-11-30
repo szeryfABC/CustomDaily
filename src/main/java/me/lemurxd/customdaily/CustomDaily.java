@@ -36,13 +36,13 @@ public class CustomDaily extends JavaPlugin {
         try {
             Config.load(configFile(), getLogger());
         } catch (Exception e) {
-            getLogger().log(Level.SEVERE, "Nie udało się wczytać config.yml, używam domyślnych wartości", e);
+            getLogger().log(Level.SEVERE, "Failed to load config.yml, using default values", e);
         }
         try {
             database = new DatabaseManager(new File(getDataFolder(), "database.db"), getLogger());
             loadGui();
         } catch (Exception e) {
-            getLogger().log(Level.SEVERE, "Nie udało się uruchomić pluginu, wyłączam go", e);
+            getLogger().log(Level.SEVERE, "Failed to start the plugin, disabling it", e);
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
