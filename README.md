@@ -24,20 +24,6 @@
 | Java | 21 on 1.21.x servers, 25 on 26.x servers |
 | Optional | Vault + an economy plugin (for `money:` rewards), PlaceholderAPI |
 
-## Building
-
-Requires JDK 25 (the 26.x Paper API is compiled for Java 25). The plugin itself is compiled to Java 21 bytecode.
-
-```
-mvn package
-```
-
-The jar lands in `target/`. It is built against the newest stable Paper API (`paper.version` in `pom.xml`). To make sure no API newer than 1.21 was used, compile against the oldest supported version:
-
-```
-mvn compile -Dpaper.version=1.21-R0.1-SNAPSHOT
-```
-
 ## Commands
 
 Aliases: `/kalendarz`, `/nagrody`, `/daily`.
