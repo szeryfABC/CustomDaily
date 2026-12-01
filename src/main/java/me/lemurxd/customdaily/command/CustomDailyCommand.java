@@ -86,7 +86,10 @@ public class CustomDailyCommand implements TabExecutor {
     }
 
     public static int change(String sub, int current, int amount) {
-        long value = sub.startsWith("set") ? amount : sub.startsWith("add") ? (long) current + amount : (long) current - amount;
+        long value = sub.equals("setstrike") ? amount - 1L
+                : sub.startsWith("set") ? amount
+                : sub.startsWith("add") ? (long) current + amount
+                : (long) current - amount;
         return Math.clamp(value, sub.endsWith("day") ? 1 : 0, Integer.MAX_VALUE);
     }
 
@@ -109,7 +112,7 @@ public class CustomDailyCommand implements TabExecutor {
         user.setStrike(0);
         user.setDays(1);
         user.setLastReward(null);
-        plugin.gui().save(target, user);
+        plugin.gui().updateUser(target);
         sender.sendMessage(Config.MSG_RESET.getComponent(Text.placeholders(target, user)));
     }
 
@@ -134,7 +137,7 @@ public class CustomDailyCommand implements TabExecutor {
         } else {
             user.setStrike(change(sub, user.getStrike(), amount));
         }
-        plugin.gui().save(target, user);
+        plugin.gui().updateUser(target);
         sender.sendMessage(Config.MSG_STATS_CHANGED.getComponent(Text.placeholders(target, user)));
     }
 

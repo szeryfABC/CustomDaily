@@ -49,6 +49,12 @@ public class DailyRewards {
         return day == user.getDays() && day <= days.size() && !claimedToday ? DayState.AVAILABLE : DayState.LOCKED;
     }
 
+    public void unlockToday(User user, LocalDate today) {
+        if (user.getLastReward() != null) {
+            user.setLastReward(today.minusDays(1));
+        }
+    }
+
     public boolean available(User user, LocalDate today) {
         return state(user, user.getDays(), today) == DayState.AVAILABLE;
     }
