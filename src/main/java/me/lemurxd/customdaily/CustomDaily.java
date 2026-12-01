@@ -11,12 +11,14 @@ import me.lemurxd.customdaily.placeholder.CustomDailyExpansion;
 import me.lemurxd.customdaily.reward.CustomItems;
 import me.lemurxd.customdaily.reward.DailyRewards;
 import me.lemurxd.customdaily.reward.RewardGiver;
+import me.lemurxd.customdaily.user.User;
 import me.lemurxd.customdaily.user.UserManager;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
+import java.time.LocalDate;
 import java.util.Objects;
 import java.util.logging.Level;
 
@@ -29,6 +31,7 @@ public class CustomDaily extends JavaPlugin {
     private SaveTask saveTask;
     private CustomItems customItems;
     private volatile Gui gui;
+    private LocalDate rewardDay;
 
     @Override
     public void onEnable() {
@@ -48,7 +51,7 @@ public class CustomDaily extends JavaPlugin {
         }
         saveTask = new SaveTask(userManager, database);
 
-        PlayerJoinListener joinListener = new PlayerJoinListener(userManager, database);
+        PlayerJoinListener joinListener = new PlayerJoinListener(this, userManager, database);
         getServer().getPluginManager().registerEvents(joinListener, this);
         getServer().getPluginManager().registerEvents(new MenuListener(this), this);
         CustomDailyCommand command = new CustomDailyCommand(this);
@@ -59,6 +62,8 @@ public class CustomDaily extends JavaPlugin {
             new CustomDailyExpansion(this, userManager).register();
         }
         getServer().getScheduler().runTaskTimer(this, saveTask, FIVE_MINUTES, FIVE_MINUTES);
+        rewardDay = gui.rewards().today();
+        getServer().getScheduler().runTaskTimer(this, this::checkNewDay, 20L, 20L);
         joinListener.load(getServer().getOnlinePlayers().stream().map(Player::getUniqueId).toList());
     }
 
@@ -94,6 +99,20 @@ public class CustomDaily extends JavaPlugin {
         for (Player player : getServer().getOnlinePlayers()) {
             if (player.getOpenInventory().getTopInventory().getHolder(false) instanceof Menu) {
                 player.closeInventory();
+            }
+        }
+    }
+
+    private void checkNewDay() {
+        LocalDate today = gui.rewards().today();
+        if (today.equals(rewardDay)) {
+            return;
+        }
+        rewardDay = today;
+        for (Player player : getServer().getOnlinePlayers()) {
+            User user = userManager.get(player.getUniqueId());
+            if (user != null) {
+                gui.rewards().notifyIfWaiting(player, user, Config.MSG_NEW_DAY);
             }
         }
     }

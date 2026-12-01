@@ -10,6 +10,7 @@ import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -40,7 +41,7 @@ public class RewardDisplay {
             }
             ItemStack item = item(reward);
             lines.add(Text.item(format,
-                    Placeholder.component("name", item == null ? Component.text(reward.value()) : item.effectiveName()),
+                    Placeholder.component("name", item == null ? Component.text(reward.value()) : name(item)),
                     Placeholder.unparsed("amount", item == null ? reward.value() : String.valueOf(reward.amountOr(item.getAmount()))),
                     Placeholder.unparsed("command", reward.value())));
         }
@@ -60,6 +61,15 @@ public class RewardDisplay {
             }
         }
         return items;
+    }
+
+    // not item.effectiveName(): it is missing on 1.21.0; meta is null for AIR
+    private static Component name(ItemStack item) {
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null && meta.hasDisplayName()) {
+            return meta.displayName();
+        }
+        return meta != null && meta.hasItemName() ? meta.itemName() : Component.translatable(item);
     }
 
     private ItemStack item(Reward reward) {

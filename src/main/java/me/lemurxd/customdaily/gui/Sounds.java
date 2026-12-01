@@ -22,7 +22,8 @@ public final class Sounds {
         }
         try {
             Key sound = Key.key(name);
-            if (sound.namespace().equals(Key.MINECRAFT_NAMESPACE) && Registry.SOUND_EVENT.get(NamespacedKey.minecraft(sound.value())) == null) {
+            // SOUNDS, not SOUND_EVENT: SOUND_EVENT is missing on 1.21.0
+            if (sound.namespace().equals(Key.MINECRAFT_NAMESPACE) && Registry.SOUNDS.get(NamespacedKey.minecraft(sound.value())) == null) {
                 logger.warning("Unknown sound '" + name + "' in " + config.getCurrentPath());
             }
             return Sound.sound(sound, Sound.Source.MASTER, (float) config.getDouble("volume", 1), (float) config.getDouble("pitch", 1));

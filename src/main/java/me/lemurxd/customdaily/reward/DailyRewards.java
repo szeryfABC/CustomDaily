@@ -53,6 +53,15 @@ public class DailyRewards {
         return state(user, user.getDays(), today) == DayState.AVAILABLE;
     }
 
+    public void notifyIfWaiting(Player player, User user, Config message) {
+        LocalDate today = today();
+        User refreshed = user.copy();
+        refresh(refreshed, today);
+        if (!message.getString().isBlank() && player.hasPermission(Permissions.CLAIM) && available(refreshed, today)) {
+            player.sendMessage(message.getComponent());
+        }
+    }
+
     public boolean claim(Player player, User user, int day) {
         LocalDate today = today();
         refresh(user, today);

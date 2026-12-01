@@ -31,6 +31,10 @@ public enum Config {
     MSG_NOT_AVAILABLE("messages.not-available", "<prefix>&cYou cannot claim this reward right now."),
     MSG_CLAIMED("messages.claimed", "<prefix>&aClaimed reward for day &e<day>&a!"),
     MSG_STRIKE_REWARD("messages.strike-reward", "<prefix>&6Strike &e<strike>&6! You received bonus rewards."),
+    MSG_REWARD_WAITING("messages.reward-waiting", "<prefix>&aYour daily reward is waiting! Type &e/daily&a to claim it.",
+            "Sent on join when a reward can be claimed. Empty \"\" = disabled."),
+    MSG_NEW_DAY("messages.new-day", "<prefix>&aA new day has begun! Your reward is waiting: &e/daily",
+            "Sent to online players at new-day-hour when a reward can be claimed. Empty \"\" = disabled."),
 
     MSG_USAGE("messages.usage", "<prefix>&eCommands:"
             + "<newline>&7/customdaily reload"

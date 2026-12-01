@@ -33,7 +33,8 @@ public final class DailyMenu {
 
         List<Button> content = new ArrayList<>();
         for (Day day : config.days()) {
-            TagResolver dayPlaceholders = TagResolver.resolver(Placeholder.unparsed("day", String.valueOf(day.number())), placeholders);
+            // last resolver wins: this tile's <day> must override the player's current <day> from Text.placeholders
+            TagResolver dayPlaceholders = TagResolver.resolver(placeholders, Placeholder.unparsed("day", String.valueOf(day.number())));
             DayState state = gui.rewards().state(user, day.number(), today);
             ItemConfig look = day.looks().get(state == DayState.AVAILABLE && !canClaim ? DayState.LOCKED : state);
             content.add(new Button(-1, look.build(player, dayPlaceholders, config.display().describe(day.rewards())),

@@ -6,11 +6,13 @@
 
     <groupId>me.lemurxd</groupId>
     <artifactId>CustomDaily</artifactId>
-    <version>0.1</version>
+    <version>0.2</version>
 
     <properties>
-        <maven.compiler.source>25</maven.compiler.source>
-        <maven.compiler.target>25</maven.compiler.target>
+        <!-- Java 21 bytecode: 1.21.x servers run on Java 21, 26.x on Java 25 -->
+        <maven.compiler.release>21</maven.compiler.release>
+        <!-- newest stable API (a range would pick 26.3-pre alpha); check 1.21 compat with: mvn compile -Dpaper.version=1.21-R0.1-SNAPSHOT -->
+        <paper.version>26.3.build.272-stable</paper.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
@@ -33,7 +35,7 @@
         <dependency>
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
-            <version>[26.3.build,)</version>
+            <version>${paper.version}</version>
             <scope>provided</scope>
         </dependency>
         <dependency>

@@ -9,11 +9,34 @@
 * **Three Interactive GUI Screens:** Dedicated menus for main daily rewards, streak milestones (*Strike Menu*), and milestone reward previews (*Strike Preview*), fully protected against taking items out.
 * **Flexible Menu Layouts:** Full control over slot positions, decorative border fillers, pagination arrows, and navigation buttons.
 * **Custom Items Support:** In-game saving and distribution of custom items (preserving custom names, lore, and item properties) alongside standard vanilla items, Vault money, and console commands.
+* **Reward Reminders:** Players with an unclaimed reward are notified on join and when a new reward day begins (`new-day-hour`). Both messages are configurable and can be disabled.
 * **Configurable Sound Effects:** Customizable sounds with volume and pitch control for opening menus, clicking buttons, and claiming rewards.
 * **Cached Storage & Background Auto-Save:** In-memory player data caching paired with persistent database storage and a periodic background save task (*SaveTask*).
 * **PlaceholderAPI Integration:** Built-in expansion exposing player stats (current streak, claimed days, last claim date, and reward availability) for scoreboards, tablists, and chat.
 * **Modern Text Formatting:** Centralized text parser supporting both legacy color codes (`&`/`§`) and Adventure MiniMessage tags (gradients, hex colors, custom resource pack fonts) across chat messages, GUI titles, item names, and lore.
 * **Player & Admin Commands:** Easy menu access for players plus administrative subcommands for reloading configuration, managing custom items, and modifying player progress.
+
+## Requirements
+
+| | |
+|---|---|
+| Server | Paper (or a Paper fork) **1.21 – 26.3**, one jar for all versions |
+| Java | 21 on 1.21.x servers, 25 on 26.x servers |
+| Optional | Vault + an economy plugin (for `money:` rewards), PlaceholderAPI |
+
+## Building
+
+Requires JDK 25 (the 26.x Paper API is compiled for Java 25). The plugin itself is compiled to Java 21 bytecode.
+
+```
+mvn package
+```
+
+The jar lands in `target/`. It is built against the newest stable Paper API (`paper.version` in `pom.xml`). To make sure no API newer than 1.21 was used, compile against the oldest supported version:
+
+```
+mvn compile -Dpaper.version=1.21-R0.1-SNAPSHOT
+```
 
 ## Commands
 
@@ -66,7 +89,7 @@ Without modifying the source code, you can customize:
 * Menu sizes, border fillers, player profile icons, pagination arrows, and buttons for navigating between the main menu, Strike menu, and reward previews.
 * Reward bundles combining vanilla items, saved *Custom Items* (`items.yml`), Vault currency, and console commands executed upon claiming.
 * Minecraft or custom resource pack sound effects (with volume and pitch) for menu openings, successful claims, and locked slots.
-* Daily reset timing, behavior after reaching the end of the reward calendar, `<lastreward>` date formatting, and every chat message.
+* Daily reset timing, behavior after reaching the end of the reward calendar, `<lastreward>` date formatting, and every chat message, including the join and new-day reward reminders.
 
 ---
 
@@ -97,6 +120,12 @@ messages:
   not-available: "<prefix>&cYou cannot claim this reward right now."
   claimed: "<prefix>&aClaimed reward for day &e<day>&a!"
   strike-reward: "<prefix>&6Strike &e<strike>&6! You received bonus rewards."
+
+  # Sent on join when a reward can be claimed. Empty "" = disabled.
+  reward-waiting: "<prefix>&aYour daily reward is waiting! Type &e/daily&a to claim it."
+
+  # Sent to online players at new-day-hour when a reward can be claimed. Empty "" = disabled.
+  new-day: "<prefix>&aA new day has begun! Your reward is waiting: &e/daily"
   usage: "<prefix>&eCommands:<newline>&7/customdaily reload<newline>&7/customdaily reset [player]<newline>&7/customdaily setday|addday|removeday [player] [amount]<newline>&7/customdaily setstrike|addstrike|removestrike [player] [amount]<newline>&7/customdaily item save|get [id]"
   reloaded: "<prefix>&aConfiguration reloaded."
   reload-failed: "<prefix>&cFailed to reload configuration, check the console for details. Previous configuration remains active."
